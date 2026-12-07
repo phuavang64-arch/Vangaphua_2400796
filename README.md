@@ -12,12 +12,13 @@ Bám đúng cây thư mục trong đề (câu 1), script để trong `Ngonngu/sh
 dữ liệu CSV để trong `data` (câu 2):
 
 ```
-vangaphua_2400796
+.
 ├── khoahoc
 │   ├── KH1
 │   └── KH2
 ├── Ngonngu
 │   ├── shell
+│   │   ├── cau1_tao_cay.sh
 │   │   └── demhocphi.sh
 │   └── python
 │       └── ptbac2.py
@@ -31,7 +32,7 @@ vangaphua_2400796
 
 ## Câu 1 (2đ) - Tạo cây thư mục
 
-Script: [`cau1_tao_cay.sh`](cau1_tao_cay.sh)
+Script: [`Ngonngu/shell/cau1_tao_cay.sh`](Ngonngu/shell/cau1_tao_cay.sh)
 
 ```bash
 SV_DIR="$HOME/vangaphua_2400796"
@@ -44,8 +45,6 @@ mkdir -p "$SV_DIR"/Ngonngu/{shell,python}
 Tạo `data/khoahoc.csv` với 4 trường: Mã khóa học, Tên khóa học, Số buổi, Học phí.
 
 ```bash
-cd vangaphua_2400796
-
 # Lấy cột Tên khóa học (2) và Học phí (4)
 cut -d',' -f2,4 data/khoahoc.csv > data/hocphi.csv
 
@@ -67,20 +66,20 @@ cut -d',' -f2,4 data/khoahoc.csv > data/hocphi.csv
 
 ## Câu 4 (2đ) - demhocphi.sh
 
-Script: [`vangaphua_2400796/Ngonngu/shell/demhocphi.sh`](vangaphua_2400796/Ngonngu/shell/demhocphi.sh)
+Script: [`Ngonngu/shell/demhocphi.sh`](Ngonngu/shell/demhocphi.sh)
 - đếm số khóa học có học phí > 1.000.000 VNĐ.
 
 ```bash
-./vangaphua_2400796/Ngonngu/shell/demhocphi.sh
+./Ngonngu/shell/demhocphi.sh
 # Số khóa học có học phí > 1.000.000 VNĐ: 4
 ```
 
 ## Câu 5 (2đ) - ptbac2.py
 
-Script: [`vangaphua_2400796/Ngonngu/python/ptbac2.py`](vangaphua_2400796/Ngonngu/python/ptbac2.py)
+Script: [`Ngonngu/python/ptbac2.py`](Ngonngu/python/ptbac2.py)
 - nhập a, b, c và giải `ax² + bx + c = 0`.
 
 ```bash
-printf '1\n-3\n2\n' | python3 vangaphua_2400796/Ngonngu/python/ptbac2.py
+printf '1\n-3\n2\n' | python3 Ngonngu/python/ptbac2.py
 # x1 = 2, x2 = 1
 ```
