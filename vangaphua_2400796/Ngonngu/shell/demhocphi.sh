@@ -1,9 +1,11 @@
 #!/bin/bash
 # Câu 4 - ĐỀ 1: Đếm số khóa học có học phí > 1.000.000 VNĐ trong khoahoc.csv
 # Cách dùng: ./demhocphi.sh [file_csv]
-#            (mặc định dùng data/khoahoc.csv)
+#            (mặc định dùng data/khoahoc.csv trong thư mục ~/vangaphua_2400796)
 
-FILE="${1:-data/khoahoc.csv}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SV_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+FILE="${1:-$SV_DIR/data/khoahoc.csv}"
 
 if [ ! -f "$FILE" ]; then
     echo "Lỗi: không tìm thấy file $FILE" >&2
