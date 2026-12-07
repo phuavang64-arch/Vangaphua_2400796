@@ -8,8 +8,8 @@
 
 ## Cấu trúc bài làm
 
-Bám đúng cây thư mục trong đề (câu 1), script để trong `Ngonngu/shell` và `Ngonngu/python`,
-dữ liệu CSV để trong `data` (câu 2):
+Đúng cây thư mục của đề (câu 1). Hai thư mục rỗng `KH1`, `KH2` có file `.gitkeep`
+để GitHub hiển thị được thư mục (git không lưu thư mục rỗng).
 
 ```
 .
@@ -40,34 +40,50 @@ mkdir -p "$SV_DIR"/khoahoc/{KH1,KH2}
 mkdir -p "$SV_DIR"/Ngonngu/{shell,python}
 ```
 
-## Câu 2 (2đ) - Xử lý khoahoc.csv
+## Câu 2 (2đ)
 
-Tạo `data/khoahoc.csv` với 4 trường: Mã khóa học, Tên khóa học, Số buổi, Học phí.
+Tạo file `data/khoahoc.csv`:
 
-```bash
-# Lấy cột Tên khóa học (2) và Học phí (4)
-cut -d',' -f2,4 data/khoahoc.csv > data/hocphi.csv
-
-# Lấy 3 dòng cuối (giữ lại dòng tiêu đề)
-{ head -n 1 data/khoahoc.csv; tail -n 3 data/khoahoc.csv; } > data/cuoikhoa.csv
+```
+Mã khóa học,Tên khóa học,Số buổi,Học phí
+LT01,Lập trình C,24,1500000
+LT02,Lập trình Python,30,2000000
+LT03,Lập trình Java,28,1800000
+LT04,Linux và Shell,16,900000
+LT05,An toàn thông tin,20,1200000
 ```
 
-> Cách đơn giản đúng nguyên văn đề: `tail -n 3 data/khoahoc.csv > data/cuoikhoa.csv`
-
-## Câu 3 (2đ) - Nối file CSV
+Lấy cột Tên khóa học và Học phí, lưu vào `hocphi.csv`:
 
 ```bash
-# Cách đơn giản:
-# cat data/khoahoc.csv data/khoahoc1.csv > data/khoahoc2.csv
+cut -d',' -f2,4 data/khoahoc.csv > data/hocphi.csv
+```
 
-# Cách tốt hơn: giữ 1 dòng tiêu đề duy nhất
-{ head -n 1 data/khoahoc.csv; tail -n +2 data/khoahoc.csv; tail -n +2 data/khoahoc1.csv; } > data/khoahoc2.csv
+Lấy 3 dòng cuối lưu vào `cuoikhoa.csv`:
+
+```bash
+tail -n 3 data/khoahoc.csv > data/cuoikhoa.csv
+```
+
+## Câu 3 (2đ) - Nối file
+
+Tạo file `data/khoahoc1.csv`:
+
+```
+Mã khóa học,Tên khóa học,Số buổi,Học phí
+LT06,Trí tuệ nhân tạo,32,2500000
+LT07,Điện toán đám mây,18,1400000
+```
+
+Nối với `khoahoc.csv` thành `khoahoc2.csv`:
+
+```bash
+cat data/khoahoc.csv data/khoahoc1.csv > data/khoahoc2.csv
 ```
 
 ## Câu 4 (2đ) - demhocphi.sh
 
-Script: [`Ngonngu/shell/demhocphi.sh`](Ngonngu/shell/demhocphi.sh)
-- đếm số khóa học có học phí > 1.000.000 VNĐ.
+Script: [`Ngonngu/shell/demhocphi.sh`](Ngonngu/shell/demhocphi.sh) - đếm số khóa học có học phí > 1.000.000 VNĐ.
 
 ```bash
 ./Ngonngu/shell/demhocphi.sh
@@ -76,10 +92,11 @@ Script: [`Ngonngu/shell/demhocphi.sh`](Ngonngu/shell/demhocphi.sh)
 
 ## Câu 5 (2đ) - ptbac2.py
 
-Script: [`Ngonngu/python/ptbac2.py`](Ngonngu/python/ptbac2.py)
-- nhập a, b, c và giải `ax² + bx + c = 0`.
+Script: [`Ngonngu/python/ptbac2.py`](Ngonngu/python/ptbac2.py) - nhập a, b, c và giải phương trình `ax² + bx + c = 0`.
 
 ```bash
 printf '1\n-3\n2\n' | python3 Ngonngu/python/ptbac2.py
-# x1 = 2, x2 = 1
+# Phương trình có 2 nghiệm phân biệt:
+#   x1 = 2
+#   x2 = 1
 ```
